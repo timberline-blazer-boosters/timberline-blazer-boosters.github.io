@@ -23,12 +23,13 @@ window.GalleryData = {
     return visible;
   },
 
-  findGroup: function (data, slug) {
-    var groups = this.groups(data);
+  childGroups: function (group) {
+    var groups = (group && group.groups) || [];
+    var visible = [];
     for (var i = 0; i < groups.length; i += 1) {
-      if (groups[i].slug === slug) return groups[i];
+      if (this.isPublished(groups[i])) visible.push(groups[i]);
     }
-    return null;
+    return visible;
   },
 
   albumsIn: function (group) {
@@ -40,36 +41,73 @@ window.GalleryData = {
     return visible;
   },
 
+  findGroupContext: function (data, slug) {
+    var groups = this.groups(data);
+    var i;
+    var children;
+    var j;
+    for (i = 0; i < groups.length; i += 1) {
+      if (groups[i].slug === slug) {
+        return { group: groups[i], parent: null };
+      }
+      children = this.childGroups(groups[i]);
+      for (j = 0; j < children.length; j += 1) {
+        if (children[j].slug === slug) {
+          return { group: children[j], parent: groups[i] };
+        }
+      }
+    }
+    return null;
+  },
+
+  findGroup: function (data, slug) {
+    var found = this.findGroupContext(data, slug);
+    return found ? found.group : null;
+  },
+
   findAlbum: function (data, slug) {
     var groups = this.groups(data);
     var g;
-    var albums;
-    var i;
-    for (g = 0; g < groups.length; g += 1) {
-      albums = this.albumsIn(groups[g]);
+    var children;
+    var c;
+    var found;
+
+    function matchIn(group, parent) {
+      var albums = this.albumsIn(group);
+      var i;
       for (i = 0; i < albums.length; i += 1) {
         if (albums[i].slug === slug || albums[i].token === slug) {
-          return { album: albums[i], group: groups[g] };
+          return { album: albums[i], group: group, parent: parent || null };
         }
+      }
+      return null;
+    }
+
+    for (g = 0; g < groups.length; g += 1) {
+      found = matchIn.call(this, groups[g], null);
+      if (found) return found;
+      children = this.childGroups(groups[g]);
+      for (c = 0; c < children.length; c += 1) {
+        found = matchIn.call(this, children[c], groups[g]);
+        if (found) return found;
       }
     }
 
     var categories = (data && data.categories) || [];
-    var c;
     for (c = 0; c < categories.length; c += 1) {
       if (!this.isPublished(categories[c])) continue;
-      albums = this.albumsIn(categories[c]);
-      for (i = 0; i < albums.length; i += 1) {
-        if (albums[i].slug === slug || albums[i].token === slug) {
-          return { album: albums[i], group: categories[c], category: true };
-        }
+      found = matchIn.call(this, categories[c], null);
+      if (found) {
+        found.category = true;
+        return found;
       }
     }
 
     var flat = (data && data.albums) || [];
+    var i;
     for (i = 0; i < flat.length; i += 1) {
       if (this.isPublished(flat[i]) && (flat[i].slug === slug || flat[i].token === slug)) {
-        return { album: flat[i], group: null };
+        return { album: flat[i], group: null, parent: null };
       }
     }
 

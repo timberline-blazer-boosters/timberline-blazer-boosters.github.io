@@ -4,14 +4,15 @@ title: Gallery
 permalink: /gallery/group/
 ---
 
-<p><a href="{{ '/gallery/' | relative_url }}">All galleries</a></p>
+<p id="gallery-group-back"><a href="{{ '/gallery/' | relative_url }}">All galleries</a></p>
 
 {% include gallery-donate.html %}
 
 <p id="gallery-group-albums" class="cta-row"
    data-gallery-index="{{ '/gallery/' | relative_url }}"
+   data-group-url="{{ '/gallery/group/' | relative_url }}"
    data-album-url="{{ '/gallery/album/' | relative_url }}">Loading albums…</p>
 
 <script>window.GALLERY_ALBUMS = {{ site.data.galleries | jsonify }};</script>
-<script src="{{ '/assets/js/gallery-data.js' | relative_url }}?v=8"></script>
-<script src="{{ '/assets/js/gallery-group.js' | relative_url }}?v=8"></script>
+<script src="{{ '/assets/js/gallery-data.js' | relative_url }}?v=9"></script>
+<script src="{{ '/assets/js/gallery-group.js' | relative_url }}?v=9"></script>

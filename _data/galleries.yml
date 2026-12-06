@@ -1,4 +1,5 @@
-# Add a group (Football 26-27, Band and Crowd, …) then albums under it.
+# Top-level groups are seasons (Fall 26-27, Winter 26-27).
+# Sport groups (Football, Volleyball, …) nest under a season.
 # Each album needs its own PhotoPrism token. Set published: false to hide.
 photoprism_url: https://photos.tlblazers.com
 
@@ -7,123 +8,150 @@ highlights:
   token: fu9r7cys9c
 
 groups:
-  - slug: football-2627
-    title: Football 26-27
-    albums:
-      - slug: football-1
-        title: Varsity vs Stadium
-        token: football26271
-      - slug: football-2
-        title: C vs Centralia
-        token: football26272
-      - slug: football-3
-        title: Varsity vs Bonnie Lake
-        token: 6cwmze50do
-      - slug: football-4
-        title: C vs Enumclaw
-        token: pu06zykby6
-      - slug: football-5
-        title: V vs Peninsula
-        token: wt259p93u7
-      - slug: football-6
-        title: V vs North Thurston (HOCO)
-        token: o0382a0zr0
-      - slug: football-7
-        title: JV vs Olympic
-        token: j4plxjsdfw
-      - slug: football-8
-        title: V vs River Ridge
-        token: nfrpx2fwza
-      - slug: football-9
-        title: Senior Night
-        token: vs4df54dz8
-      - slug: football-10
-        title: C vs Lakes
-        token: 9co8c45bwy
-      - slug: football-11
-        title: JV vs Lakes
-        token: sfhko9ohua
-      - slug: football-12
-        title: Varsity vs Capital
-        token: rs5rj4h3fl
-  - slug: volleyball-2627
-    title: Volleyball 26-27
-    albums:
-      - slug: volleyball-1
-        title: Jamboree
-        token: volleyball26271
-      - slug: volleyball-2
-        title: V vs Bellarmine
-        token: ijkytung2o
-      - slug: volleyball-3
-        title: V vs Central Kitsap
-        token: hoepmwaeqd
-      - slug: volleyball-4
-        title: JV vs Central Kitsap
-        token: 8jglq729da
-      - slug: volleyball-5
-        title: Timberline Tournament
-        token: tbfh80t74v
-      - slug: volleyball-6
-        title: JV vs Mt Tahoma
-        token: uyg11tff4r
-      - slug: volleyball-7
-        title: V vs Mt Tahoma
-        token: m5dkc7a3sx
-      - slug: volleyball-8
-        title: V vs Capital
-        token: 3mvgm8o9r0
-      - slug: volleyball-9
-        title: V vs River Ridge
-        token: qng2bq2xt3
-      - slug: volleyball-10
-        title: JV vs North Thurston
-        token: rl93gx69eb
-      - slug: volleyball-11
-        title: V vs North Thurston
-        token: l8lbnzhepd
-      - slug: volleyball-12
-        title: V vs Peninsula
-        token: nkefudjrw7
-      - slug: volleyball-13
-        title: Districts Game 1 (Lakes)
-        token: pt96ilncgm
-      - slug: volleyball-14
-        title: Districts Game 2 (CK)
-        token: za5xjo6d60
-  - slug: soccer-2627
-    title: Soccer 26-27
-    albums:
-      - slug: soccer-1
-        title: Vs Emerald Ridge
-        token: aj6u96vue1
-      - slug: soccer-2
-        title: V vs Olympia
-        token: pdapsnz18z
-      - slug: soccer-3
-        title: JV vs Olympia
-        token: 8mjq14v7mv
-      - slug: soccer-4
-        title: V vs Mt Tahoma
-        token: 7cvu54q856
-      - slug: soccer-5
-        title: Seniors Night
-        token: y5g8supyu7
-      - slug: soccer-6
-        title: JV vs Lakes
-        token: 4f5dkm1hvv
-      - slug: soccer-7
-        title: V vs Lakes
-        token: 8qsy40l3z6
-      - slug: soccer-8
-        title: vs Gig Harbor
-        token: mirrzqt5vl
-  - slug: band-and-crowd
-    title: Band and Crowd
-    albums:
-      - slug: band-1
-        title: 9/12 Football
-        token: c20pz5ibui
-      - slug: band-2
-        title: 9/25 Football
-        token: j4lpf1rw0f
+  - slug: fall-2627
+    title: Fall 26-27
+    groups:
+      - slug: football-2627
+        title: Football 26-27
+        albums:
+          - slug: football-1
+            title: Varsity vs Stadium
+            token: football26271
+          - slug: football-2
+            title: C vs Centralia
+            token: football26272
+          - slug: football-3
+            title: Varsity vs Bonnie Lake
+            token: 6cwmze50do
+          - slug: football-4
+            title: C vs Enumclaw
+            token: pu06zykby6
+          - slug: football-5
+            title: V vs Peninsula
+            token: wt259p93u7
+          - slug: football-6
+            title: V vs North Thurston (HOCO)
+            token: o0382a0zr0
+          - slug: football-7
+            title: JV vs Olympic
+            token: j4plxjsdfw
+          - slug: football-8
+            title: V vs River Ridge
+            token: nfrpx2fwza
+          - slug: football-9
+            title: Senior Night
+            token: vs4df54dz8
+          - slug: football-10
+            title: C vs Lakes
+            token: 9co8c45bwy
+          - slug: football-11
+            title: JV vs Lakes
+            token: sfhko9ohua
+          - slug: football-12
+            title: Varsity vs Capital
+            token: rs5rj4h3fl
+      - slug: volleyball-2627
+        title: Volleyball 26-27
+        albums:
+          - slug: volleyball-1
+            title: Jamboree
+            token: volleyball26271
+          - slug: volleyball-2
+            title: V vs Bellarmine
+            token: ijkytung2o
+          - slug: volleyball-3
+            title: V vs Central Kitsap
+            token: hoepmwaeqd
+          - slug: volleyball-4
+            title: JV vs Central Kitsap
+            token: 8jglq729da
+          - slug: volleyball-5
+            title: Timberline Tournament
+            token: tbfh80t74v
+          - slug: volleyball-6
+            title: JV vs Mt Tahoma
+            token: uyg11tff4r
+          - slug: volleyball-7
+            title: V vs Mt Tahoma
+            token: m5dkc7a3sx
+          - slug: volleyball-8
+            title: V vs Capital
+            token: 3mvgm8o9r0
+          - slug: volleyball-9
+            title: V vs River Ridge
+            token: qng2bq2xt3
+          - slug: volleyball-10
+            title: JV vs North Thurston
+            token: rl93gx69eb
+          - slug: volleyball-11
+            title: V vs North Thurston
+            token: l8lbnzhepd
+          - slug: volleyball-12
+            title: V vs Peninsula
+            token: nkefudjrw7
+          - slug: volleyball-13
+            title: Districts Game 1 (Lakes)
+            token: pt96ilncgm
+          - slug: volleyball-14
+            title: Districts Game 2 (CK)
+            token: za5xjo6d60
+      - slug: soccer-2627
+        title: Soccer 26-27
+        albums:
+          - slug: soccer-1
+            title: Vs Emerald Ridge
+            token: aj6u96vue1
+          - slug: soccer-2
+            title: V vs Olympia
+            token: pdapsnz18z
+          - slug: soccer-3
+            title: JV vs Olympia
+            token: 8mjq14v7mv
+          - slug: soccer-4
+            title: V vs Mt Tahoma
+            token: 7cvu54q856
+          - slug: soccer-5
+            title: Seniors Night
+            token: y5g8supyu7
+          - slug: soccer-6
+            title: JV vs Lakes
+            token: 4f5dkm1hvv
+          - slug: soccer-7
+            title: V vs Lakes
+            token: 8qsy40l3z6
+          - slug: soccer-8
+            title: vs Gig Harbor
+            token: mirrzqt5vl
+      - slug: band-and-crowd
+        title: Band and Crowd
+        albums:
+          - slug: band-1
+            title: 9/12 Football
+            token: c20pz5ibui
+          - slug: band-2
+            title: 9/25 Football
+            token: j4lpf1rw0f
+  - slug: winter-2627
+    title: Winter 26-27
+    groups:
+      - slug: basketball-2627
+        title: Basketball 26-27
+        albums:
+          - slug: basketball-1
+            title: Women vs Lakes
+            token: xk5ala2x62
+          - slug: basketball-2
+            title: C vs River Ridge
+            token: dpfdznoobl
+          - slug: basketball-3
+            title: JV vs River Ridge
+            token: 9inwfxhwpw
+          - slug: basketball-4
+            title: V vs River Ridge
+            token: nwpcwa2ncl
+      - slug: wrestling-2627
+        title: Wrestling 26-27
+        albums:
+          - slug: wrestling-1
+            title: Varsity Challenge
+            token: os3wz52g1j

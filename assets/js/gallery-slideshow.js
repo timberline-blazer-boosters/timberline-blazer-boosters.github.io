@@ -38,10 +38,23 @@
     var backEl = document.getElementById("gallery-back");
     if (backEl && found.group) {
       var indexUrl = slideshowEl.getAttribute("data-gallery-index") || "/gallery/";
+      var groupBase = slideshowEl.getAttribute("data-group-url") || "/gallery/group/";
+      var crumbs = '<a href="' + indexUrl + '">All galleries</a>';
+      if (found.parent) {
+        crumbs +=
+          ' · <a href="' +
+          groupBase +
+          "?id=" +
+          encodeURIComponent(found.parent.slug) +
+          '">' +
+          found.parent.title +
+          "</a>";
+      }
       var groupHref = found.category
         ? indexUrl + "#" + encodeURIComponent(found.group.slug)
-        : (slideshowEl.getAttribute("data-group-url") || "/gallery/group/") + "?id=" + encodeURIComponent(found.group.slug);
-      backEl.innerHTML = '<a href="' + indexUrl + '">All galleries</a> · <a href="' + groupHref + '">' + found.group.title + "</a>";
+        : groupBase + "?id=" + encodeURIComponent(found.group.slug);
+      crumbs += " · <a href=\"" + groupHref + "\">" + found.group.title + "</a>";
+      backEl.innerHTML = crumbs;
     }
   }
 

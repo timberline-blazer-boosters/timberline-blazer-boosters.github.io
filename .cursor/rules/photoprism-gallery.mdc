@@ -12,25 +12,29 @@ Albums are configured in `_data/galleries.yml`. Do not add per-album HTML pages.
 
 ```yaml
 groups:
-  - slug: football-2627
-    title: Football 26-27
-    albums:
-      - slug: football-4
-        title: Varsity vs Opponent
-        token: uniquetoken
+  - slug: fall-2627
+    title: Fall 26-27
+    groups:
+      - slug: football-2627
+        title: Football 26-27
+        albums:
+          - slug: football-4
+            title: Varsity vs Opponent
+            token: uniquetoken
 ```
 
+- Top-level `groups` are seasons. Sport groups nest under a season via `groups:`.
 - Each album needs its **own unique** share token (no share password).
 - Hide with `published: false` on a group or album.
 - Highlights slideshow token: `highlights.token`.
-- Group buttons on `/gallery/` come from `groups` (not a separate `categories` heading).
+- Group buttons on `/gallery/` come from top-level `groups` (not a separate `categories` heading).
 
 ## Pages
 
 | URL | Role |
 |---|---|
-| `/gallery/` | Group buttons + highlights slideshow |
-| `/gallery/group/?id=SLUG` | Albums in that group |
+| `/gallery/` | Season buttons + highlights slideshow |
+| `/gallery/group/?id=SLUG` | Nested sport groups or albums |
 | `/gallery/album/?id=SLUG` | Slideshow (`id` matches **slug or token**) |
 
 ## JS
