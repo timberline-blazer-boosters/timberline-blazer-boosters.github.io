@@ -149,6 +149,9 @@ groups:
           - slug: basketball-4
             title: V vs River Ridge
             token: nwpcwa2ncl
+          - slug: basketball-5
+            title: Women vs Capital
+            token: x1fiu5468t
       - slug: wrestling-2627
         title: Wrestling 26-27
         albums:
