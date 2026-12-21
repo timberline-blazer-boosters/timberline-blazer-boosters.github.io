@@ -152,9 +152,27 @@ groups:
           - slug: basketball-5
             title: Women vs Capital
             token: x1fiu5468t
+          - slug: basketball-6
+            title: C vs Peninsula
+            token: fehli74618
+          - slug: basketball-7
+            title: JV vs Peninsula
+            token: 7evrk7w7eo
+          - slug: basketball-8
+            title: V vs Peninsula
+            token: zclzx8zhv8
+          - slug: basketball-9
+            title: V vs Silas
+            token: 34th4hzj1w
       - slug: wrestling-2627
         title: Wrestling 26-27
         albums:
           - slug: wrestling-1
             title: Varsity Challenge
             token: os3wz52g1j
+          - slug: wrestling-2
+            title: JV vs Thurston
+            token: nnbkzk5ciu
+          - slug: wrestling-3
+            title: V vs Thurston
+            token: 8d688sgs04
